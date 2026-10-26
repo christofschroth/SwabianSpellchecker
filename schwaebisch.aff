@@ -1,4 +1,4 @@
-#	Version: 0.2.4.12
+#	Version: 0.2.5.12
 #
 #	Copyright (C) 2025-2026
 #	Christof Schroth <christofschrothATgmxDOTnet>
@@ -17,12 +17,16 @@ TRY esijanrtolcdugmphbyfvkwqxzäüößåôëESIJANRTOLCDUGMPHBYFVKWQXZÄÜÖÅÔ
 # take a number from 1-65000 for the flags
 FLAG num
 
+
+NOSUGGEST 55
+
 KEEPCASE 88
 
 
 
 # with this we force the spell checker to suggest the correct word
-REP 30
+# Most cases corerespond to the 1996 reform of German spelling.
+REP 39
 REP büassa büaßa
 REP geba gea
 REP gibst geist
@@ -30,6 +34,7 @@ REP gibt geit
 REP gent gebat
 REP glassa glao
 REP gschempft gschompfa
+REP gschneit gschniea
 REP hat håt
 REP ihn ehn
 REP ißt isst
@@ -43,6 +48,7 @@ REP lassat lent
 REP muass muaß
 REP müassa müaßa
 REP müassat müaßat
+REP måhna mahna
 REP nommal nômål
 REP nommål nômål
 REP paß pass
@@ -50,13 +56,16 @@ REP seasch saest
 REP schlägt schlaet
 REP schlägst schlaest
 REP Aband Åbad
+REP Fuass Fuaß
+REP Füass Füaß
 REP Haß Hass
 REP Januar Jänner
 REP Not Naot
-
-
-
-
+REP Odom Edom
+REP Hanna Hannah
+REP Elisa Elischa
+REP Golgota Golgatha
+REP zsamma zsema
 
 
 
@@ -130,13 +139,23 @@ SFX 1020   a       est         .
 SFX 1020   a       at          .
 
 
-# conjunctive form of verbs (Möglichkeitsformen bzw. Konjunktiv 2 Konstruktionen, 03=c)
-SFX 1103 Y 3
-SFX 1103   0       est         .
-SFX 1103   0       t           [^t]
-SFX 1103   0       e           .
+# conjunctive 1 form of verbs (Möglichkeitsformen bzw. Konjunktiv 1 Konstruktionen, 3=c)
+SFX 1131 Y 2
+SFX 1131   0       est         .
+SFX 1131   0       at          .
 
 
+
+# conjunctive 2 form of verbs (Möglichkeitsformen bzw. Konjunktiv 2 Konstruktionen, 03=c)
+SFX 1132 Y 2
+SFX 1132   0       est         .
+SFX 1132   0       e           .
+
+
+# Infinitive form of a verbs with extension (Tunwort indirekter Infinitiv, 9="i")
+# Examples: aufzweisa, aufzweisat; auszroma, auszromat
+SFX 1900 Y 1
+SFX 1900   0       t           [^t]
 
 
 ####################################################################################################################
@@ -495,6 +514,30 @@ SFX 3003   0       stas         .
 SFX 3003   0       ster         .
 
 
+# Some adjectives can be used as degree particles (Gradpartikel als Steigerung).
+# Example: Dia Musik ischd übelst laut.
+SFX 3033 Y 1
+SFX 3033   0       st           .
+
+
+
+# adjectives without comparative & superlative degrees (Eigenschaftswörter die "einzahlig", also nicht steigerbar sind bzw. es keine Mehrzahlform gibt), the plural either (1) does not exist semantically or (2) is unregular
+# Those adjectives that and by "a", "d", "s", oder "x".
+# Examples: bacha
+
+SFX 3102 Y 9
+SFX 3102   0       0            .
+SFX 3102   0       a            [^a]
+SFX 3102   a       ena          a
+SFX 3102   0       am           [^a]
+SFX 3102   a       enam         a
+SFX 3102   0       e            [^a]
+SFX 3102   a       ene          a
+SFX 3102   a       es           [^s]
+SFX 3102   0       es           s
+
+
+
 # adjectives without comparative & superlative degrees (Eigenschaftswörter die "einzahlig", also nicht steigerbar sind bzw. es keine Mehrzahlform gibt), the plural either (1) does not exist semantically or (2) is unregular
 # examples: zwôestimmig (Musikinstrument), warm, benannt
 SFX 3104 Y 6
@@ -535,7 +578,7 @@ SFX 3206   er      estas        .
 # Prefixes for adjectives - Präfixe für Eigenschaftswörter 3NNNN
 # 3: prefix for adjectives
 # NNNN: enumeration
-# More prefixes (may be added in future versions): "inter", "außer", "graoß", "gleich"
+# More prefixes (may be added in future versions): "inter", "außer", "graoß", "gleich", "über", "gesamt", "riesa"
 ####################################################################################################################
 
 PFX 30001 Y 1
@@ -551,7 +594,7 @@ PFX 30101   0       äller      .
 
 
 # Possesive pronouns (Fürwörter besitzanzeigend, Possesivpronomen) - note that "euer" is defined separately
-SFX 4001 Y 9
+SFX 4001 Y 11
 SFX 4001    0       m           [^r]
 SFX 4001    0       am          r
 SFX 4001    0       n           [^r]
@@ -561,6 +604,8 @@ SFX 4001    0       ne          [^r]
 SFX 4001    0       e           r
 SFX 4001    0       ner         [^r]
 SFX 4001    0       er          r
+SFX 4001    0       a           r
+SFX 4001    0       ra          [^r]
 
 
 # Indefinite pronouns (Fürwörter unbekannt, Indefinitpronomen)
@@ -584,15 +629,20 @@ SFX 4002    0       as          .
 # 44444: Prefixes for verbs added (4=d=done)
 # 88: KEEPCASE: lower and upper case must not be changed
 # 99: number (Zahl) - compunds of numbers (to be defined)
-# 110: conjunctions (Konjunktionen bzw. Bindewörter), examples: weil, drmit
+# 110: conjunctions (Konjunktionen bzw. Bindewörter), examples: weil, drmit (auch Subjunktionen)
 # 140: adverbs (Adverbien, 1=a,4=d)
-# 160: preposition (Verhältniswort)
+# 160: preposition (Verhältniswort) and postpositions (Postpositionen); sometimes contraktions (zusammengesetzte Wörter, z. B. "ums", "ens")
+# 170: interrogative pronoun (Fragepronomen)
+# 190: indefinite pronoun (unbestimmtes Fürwort)
 # 1100: past tense of a word (Tunwort Vergangenheitsform) - it will be used in the future for compounds
-# 1200: Tunwort irregulär - irregular verbs
-# 1203: irregular conjunctive construction
+# 1200: Tunwort irregulär Grundwort - irregular verb basic form
+# 1201: Tunwort irregulär 1. Person singular - irregular verb 1st person singular
+# 1202: Tunwort irregulär 2. Person singular - irregular verb 2nd person singular
+# 1203: Tunwort irregulär 3. Person singular - irregular verb 3rd person singular
+# 1204: Tunwort irregulär 1.,2.,3. Person plural - irregular verb 1st,2nd,3rd person plural
+# 1210: irregular conjunctive construction
 # 1300: (Tunwort dummy) words that are marked as verbs for development purposes
 # 1400: Tunwort nicht definiert - non-defined verb, it seems like we could setup some new rules
-# 1900: Tunwort indirekter Infinitiv (Extended infinitive); 9="i"; examples: aufzweisa, aufzomweisa, weiterzomganga
 # 2900: Einzahl irregulär - refers to a singular form of a noun, the plural is irregular.
 # 2901: Einzahl irregulär - refers to a singular form of a noun, the plural does not exist semantically
 # 2902: Mehrzahl irregulär - irregular plural forms of nouns; this corresponds either to (1) semantically, only the plural form makes sense, or (2) the singular and the plural version differ in an irregular way
@@ -604,9 +654,8 @@ SFX 4002    0       as          .
 # 3302: (Eigenschaftswort Unbekannt) - not yet defined
 # 3310: adjectives as "Partizip 1" (Adjektive, die von Tunwörtern herstammen; development state; soll irgendwann mit 1100 kombiniert werden)
 # 3320: adjectives as "Partizip 2" (Adjektive, die von Tunwörtern herstammen; development state; soll irgendwann mit 1100 kombiniert werden)
-# 4040: irregular pronoun
-# 4088: unknown pronoun (unbekanntes pronomen) - may refer to the case where only one form exists
+# 3333: indeclinable adjective (Eigenschaftswort, das man nicht deklinieren kann bzw. es verändert seine Form nicht) 
+# 4040: irregular possesive pronoun
 #
-# TODO: check 2900, 2901 2902 and 2903 (alle vor Version 02.02.11)
-
-
+# TODO: check 2900, 2901 2902 and 2903 (alle vor Version 0.2.2.11)
+# TODO: check 1200 (alle vor Version 0.2.5.12)
