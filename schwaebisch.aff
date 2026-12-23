@@ -1,4 +1,4 @@
-#	Version: 0.2.5.12
+#	Version: 0.2.6.12
 #
 #	Copyright (C) 2025-2026
 #	Christof Schroth <christofschrothATgmxDOTnet>
@@ -10,12 +10,12 @@
 #   Lizenz: GPL-3.0
 #   Wer moent, r müaßt s benutza, därf des gern macha.
 #   Wer moent, r müaßt dia Lizenz vrletza, kriagt da Ranzavol.
-
 SET UTF-8
 TRY esijanrtolcdugmphbyfvkwqxzäüößåôëESIJANRTOLCDUGMPHBYFVKWQXZÄÜÖÅÔË-.
 
 # take a number from 1-65000 for the flags
 FLAG num
+
 
 
 NOSUGGEST 55
@@ -26,7 +26,7 @@ KEEPCASE 88
 
 # with this we force the spell checker to suggest the correct word
 # Most cases corerespond to the 1996 reform of German spelling.
-REP 39
+REP 42
 REP büassa büaßa
 REP geba gea
 REP gibst geist
@@ -55,17 +55,21 @@ REP paß pass
 REP seasch saest
 REP schlägt schlaet
 REP schlägst schlaest
+REP zsamma zsema
 REP Aband Åbad
+REP Elisa Elischa
 REP Fuass Fuaß
 REP Füass Füaß
+REP Golgota Golgatha
+REP Hanna Hannah
 REP Haß Hass
 REP Januar Jänner
+REP Maura Mauera
 REP Not Naot
 REP Odom Edom
-REP Hanna Hannah
-REP Elisa Elischa
-REP Golgota Golgatha
-REP zsamma zsema
+REP Remr Römer
+REP hoha haocha
+
 
 
 
@@ -163,7 +167,7 @@ SFX 1900   0       t           [^t]
 # 1: prefix for verbs
 # XX: number of first letter in the prefix in the alphabet
 # NN: enumeration
-# Missing suffixes (may be added in future versions): hentre, zwischa, drzwischa
+# Missing suffixes (may be added in future versions): drbei, drenna, drzwischa, hentre, zwischa
 ####################################################################################################################
 
 
@@ -549,7 +553,7 @@ SFX 3104   0       as           [sx]      # jedas should be recognized here
 SFX 3104   0       er           .
 
 
-# building superlative degrees of adjectives in comparative form (Eigenschaftswörter Mehrzahl), either (1) the singular is unregular or (2) the singular does not exist (should rarely be the case)
+# building superlative degrees of adjectives in comparative form (Eigenschaftswörter Mehrzahl), either (1) the singular is unregular (which is the reason for this flag) or (2) the singular does not exist (should rarely be the case)
 # Examples: wärmer, später
 SFX 3205 Y 8
 SFX 3205   0       a            .        # examples of first case: letzt
@@ -624,12 +628,13 @@ SFX 4002    0       as          .
 ##############################################################################################################
 # The following flags only have a semantical meaning
 # 
-# 1: undefined (but not a noun)
 # 2: two words connected with a ' - examples: he'mr, ischd's, sich's
 # 44444: Prefixes for verbs added (4=d=done)
 # 88: KEEPCASE: lower and upper case must not be changed
 # 99: number (Zahl) - compunds of numbers (to be defined)
-# 110: conjunctions (Konjunktionen bzw. Bindewörter), examples: weil, drmit (auch Subjunktionen)
+# 100: articles (dem, dr, dia, etc.)
+# 110: conjunctions (Konjunktionen bzw. Bindewörter), examples: weil, drmit (auch Subjunktionen und Kontraktionen)
+# 123: undefined but not a noun (e.g. Partikel like "gell")
 # 140: adverbs (Adverbien, 1=a,4=d)
 # 160: preposition (Verhältniswort) and postpositions (Postpositionen); sometimes contraktions (zusammengesetzte Wörter, z. B. "ums", "ens")
 # 170: interrogative pronoun (Fragepronomen)
@@ -641,8 +646,7 @@ SFX 4002    0       as          .
 # 1203: Tunwort irregulär 3. Person singular - irregular verb 3rd person singular
 # 1204: Tunwort irregulär 1.,2.,3. Person plural - irregular verb 1st,2nd,3rd person plural
 # 1210: irregular conjunctive construction
-# 1300: (Tunwort dummy) words that are marked as verbs for development purposes
-# 1400: Tunwort nicht definiert - non-defined verb, it seems like we could setup some new rules
+# 1288: irregular verb, usually special infinitive form
 # 2900: Einzahl irregulär - refers to a singular form of a noun, the plural is irregular.
 # 2901: Einzahl irregulär - refers to a singular form of a noun, the plural does not exist semantically
 # 2902: Mehrzahl irregulär - irregular plural forms of nouns; this corresponds either to (1) semantically, only the plural form makes sense, or (2) the singular and the plural version differ in an irregular way
@@ -650,12 +654,18 @@ SFX 4002    0       as          .
 # 2912: Nåma - names (can be persons, countries, cities, rivers, etc.)
 # 2988: UNBEKANNTES NOMEN - unknown (or not yet defined)
 # 3300: irregular adjectives (Eigenschaftswörter irregulär)
-# 3301: (Eigenschaftwort Dummy) - used for development purposes
 # 3302: (Eigenschaftswort Unbekannt) - not yet defined
 # 3310: adjectives as "Partizip 1" (Adjektive, die von Tunwörtern herstammen; development state; soll irgendwann mit 1100 kombiniert werden)
 # 3320: adjectives as "Partizip 2" (Adjektive, die von Tunwörtern herstammen; development state; soll irgendwann mit 1100 kombiniert werden)
 # 3333: indeclinable adjective (Eigenschaftswort, das man nicht deklinieren kann bzw. es verändert seine Form nicht) 
+# 4030: pronoun (e.g. dera,sich)
 # 4040: irregular possesive pronoun
 #
 # TODO: check 2900, 2901 2902 and 2903 (alle vor Version 0.2.2.11)
-# TODO: check 1200 (alle vor Version 0.2.5.12)
+# TODO: revise 3302 (some are not yet classified, some should be 3300)
+#
+# The following flags had been used for development purposes and should not be in the .dic-file any more
+# 1: undefined (but not a noun)
+# 1300: (Tunwort dummy) words that are marked as verbs for development purposes
+# 1400: Tunwort nicht definiert - non-defined verb, it seems like we could setup some new rules
+# 3301: (Eigenschaftwort Dummy) - used for development purposes
